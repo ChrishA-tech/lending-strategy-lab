@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lending Strategy Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="data/benchmark.js"></script><script defer src="finance.js"></script><script defer src="dashboard.js"></script>
+</head>
+<body><main>
+<header><p class="eyebrow">CREDIT RISK · BONDORA HISTORICAL DATA</p>
+<h1>Lending Strategy Lab</h1>
+<p>Explore observed defaults, compare 12-month forecasts and test how stress changes loan economics.</p></header>
+<section aria-labelledby="forecast-title">
+<h2 id="forecast-title">Default forecasts by origination quarter</h2>
+<p id="overview" role="status"></p>
+<div class="fields"><label>Holdout vintage <select id="vintage"></select></label></div>
+<p class="legend">● Observed <span>● Logistic model</span> <b>● Rating baseline</b></p>
+<svg id="curve" viewBox="0 0 720 265" role="img" aria-label="Cumulative default rates by months since origination"></svg>
+<p id="curve-summary"></p><div class="scroll" id="benchmark"></div>
+</section>
+<section aria-labelledby="policy-title">
+<h2 id="policy-title">Loan NPV, offer size and break-even pricing</h2>
+<p>Representative loans use each band’s observed median principal, term and rate. The pricing and offer outputs use scenario assumptions.</p>
+<div class="fields" id="controls">
+<label>Risk band <select id="band"></select></label>
+<label>Default-risk multiplier <input id="stress" type="range" min=".5" max="3" step=".1" value="1"><output id="stress-value"></output></label>
+<label>Annual funding cost <input id="funding" type="range" min="0" max="20" step=".5" value="6"><output id="funding-value"></output></label>
+<label>Loss given default <input id="lgd" type="range" min="0" max="100" step="5" value="65"><output id="lgd-value"></output></label>
+<label>Monthly payment cap (€) <input id="cap" type="number" min="0" max="100000" value="175" step="5"></label>
+<label>Illustrative market rate (%) <input id="market" type="number" min="0" max="100" value="25" step=".5"></label>
+</div>
+<p id="decision" role="status"></p>
+<div class="cards" id="cards"></div>
+<h3>NPV sensitivity</h3><div class="scroll" id="sensitivity"></div>
+<h3>Pricing and offers by risk band</h3>
+<p>The rating-cutoff comparison accepts AA–C at the recorded band-median rate. The NPV rule tests the original representative amount, then 75% and 50% at the lower of the historical median rate and the illustrative market rate.</p>
+<div class="scroll" id="policy"></div>
+<h3>Portfolio policy comparison</h3>
+<p>Each band’s representative offer is weighted by its holdout loan count. Figures describe the modelled scenario.</p>
+<div class="scroll" id="portfolio"></div>
+</section>
+<footer>
+<p>Historical snapshot of originated European consumer loans in EUR. Approved borrowers are the only observed population. The lab makes no live lending decisions and does not estimate borrower take-up at alternative prices.</p>
+<p><a href="https://www.kaggle.com/datasets/sid321axn/bondora-peer-to-peer-lending-loan-data">Bondora source snapshot</a> · See README for methodology and assumptions.</p>
+</footer>
+</main></body></html>
