@@ -74,3 +74,18 @@ A simple exposure challenger multiplies issued principal by the historical EAD1-
 Holdout recoveries were 5.27% of reported EAD1 at the snapshot. The corresponding principal residual was €8.61m. A total of 3,659 loans still showed positive principal balances, and the earlier cohort had much longer for recoveries to accumulate. Snapshot residuals measure exposure less recoveries through the reporting date. The two vintage ratios cannot establish whether ultimate severity changed.
 
 IFRS 9 use would require dated post-default cash flows and costs for discounted loss measurement, point-in-time exposure and repeated credit-risk observations for significant-increase-in-credit-risk assessment and staging, and forecasts for 12-month and lifetime default risk under documented scenarios. The dataset's recovery-stage field concerns collections. The audit reports observed components separately from the illustrative scenarios above.
+
+## Dated staging and lifetime expected credit loss
+
+The [staged ECL exercise](STAGED_ECL.md) applies snapshot staging proxies to 14,387 active loans, exports dated projected and discounted default/recovery legs, and reconciles 12-month versus lifetime estimates. The report states which fields are observed, which cash flows are projected, and what would be needed for provisioning.
+
+## Larger TensorFlow default challenger
+
+The TensorFlow extension trains on 33,633 loans from 2015–2017, selects the stopping epoch on 25,080 loans originated in 2018 and compares frozen models on 17,908 loans originated in January–June 2020. The year-2019 gap allows the tuning labels to mature. Logistic regression and TensorFlow use the same training observations and input features. Install `tensorflow-cpu==2.20.0` alongside the standard requirements and run `python tensorflow_challenger.py /path/to/bondora.zip`.
+
+| Model | Holdout ROC AUC | Brier score | Mean predicted default |
+|---|---:|---:|---:|
+| Logistic regression | 0.6970 | 0.16310 | 30.62% |
+| TensorFlow | 0.6857 | 0.16289 | 30.05% |
+
+The paired 95% stratified loan-bootstrap AUC difference interval was [−0.0158, −0.0070] (TensorFlow minus logistic; 2,000 resamples). Retain the logistic benchmark on discrimination. Both models overpredicted the 21.59% observed default rate. The interval is conditional on the fitted models and this historical holdout; common vintage effects and repeat borrowers may reduce effective sample size. These estimates use earlier training data than the original dashboard benchmark. [Run artifacts](data/tensorflow_challenger.json)

@@ -1,0 +1,31 @@
+{
+  "source_sha256": "e43140cfad03b2d498f11c9bcee32502d3e420a7193df755f4b55f0e9cfbeac9",
+  "train": 33633,
+  "tune": 25080,
+  "holdout": 17908,
+  "seed": 42,
+  "tensorflow_version": "2.20.0",
+  "best_tuning_epoch": 14,
+  "metrics": {
+    "logistic": {
+      "brier": 0.16309735584468318,
+      "rocAuc": 0.697039712304357,
+      "prAuc": 0.40080789182481813
+    },
+    "tensorflow": {
+      "brier": 0.16289423406124115,
+      "rocAuc": 0.6856853438580542,
+      "prAuc": 0.3826478819040295
+    }
+  },
+  "paired_auc_difference_ci95": [
+    -0.015803556992307413,
+    -0.006994381014689547
+  ],
+  "holdout_default_rate": 0.21593701139155685,
+  "holdout_mean_pd": {
+    "logistic": 0.3061732735672527,
+    "tensorflow": 0.300462931394577
+  },
+  "advance_challenger": false
+}
