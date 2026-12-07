@@ -1,0 +1,111 @@
+{
+  "as_of": "2021-07-20",
+  "source_sha256": "e43140cfad03b2d498f11c9bcee32502d3e420a7193df755f4b55f0e9cfbeac9",
+  "audit": {
+    "sourceRows": 179235,
+    "eligibleRows": 143169,
+    "excludedInvalid": 5614,
+    "excludedImmature": 30452,
+    "asOf": "2021-07-20",
+    "holdout_originations": 17908,
+    "active_positive_balance": 14446,
+    "excluded_unclear_arrears": 0,
+    "excluded_matured_nondefault": 59,
+    "dated_last_payment_field_present": 17536
+  },
+  "scenarios": {
+    "base": {
+      "weight": 0.6,
+      "hazard_multiplier": 1.0,
+      "recovery_fraction": 0.4,
+      "recovery_delay": 12
+    },
+    "downside": {
+      "weight": 0.3,
+      "hazard_multiplier": 1.5,
+      "recovery_fraction": 0.3,
+      "recovery_delay": 18
+    },
+    "severe": {
+      "weight": 0.1,
+      "hazard_multiplier": 2.0,
+      "recovery_fraction": 0.2,
+      "recovery_delay": 24
+    }
+  },
+  "stages": {
+    "1": {
+      "loans": 8914,
+      "reported_principal_balance_eur": 16936694.82,
+      "by_scenario_eur": {
+        "base": {
+          "12_month_default_window": 2389553.6871930743,
+          "lifetime": 3394267.4398471178
+        },
+        "downside": {
+          "12_month_default_window": 3822277.7483610306,
+          "lifetime": 5146985.895498344
+        },
+        "severe": {
+          "12_month_default_window": 5219968.548427164,
+          "lifetime": 6731867.509058268
+        }
+      },
+      "weighted_eur": {
+        "12_month_default_window": 3102412.39166687,
+        "lifetime": 4253842.9834636
+      },
+      "selected_horizon": "12_month_default_window",
+      "selected_ecl_eur": 3102412.39166687
+    },
+    "2": {
+      "loans": 455,
+      "reported_principal_balance_eur": 968147.8099999999,
+      "by_scenario_eur": {
+        "base": {
+          "12_month_default_window": 257445.51486326865,
+          "lifetime": 322367.1659776556
+        },
+        "downside": {
+          "12_month_default_window": 384753.93280025193,
+          "lifetime": 452059.31076404493
+        },
+        "severe": {
+          "12_month_default_window": 495130.7497207411,
+          "lifetime": 557323.3255171418
+        }
+      },
+      "weighted_eur": {
+        "12_month_default_window": 319406.5637301109,
+        "lifetime": 384770.42536752106
+      },
+      "selected_horizon": "lifetime",
+      "selected_ecl_eur": 384770.42536752106
+    },
+    "3": {
+      "loans": 5018,
+      "reported_principal_balance_eur": 11837419.39,
+      "by_scenario_eur": {
+        "base": {
+          "12_month_default_window": 8578204.071499452,
+          "lifetime": 8578204.071499452
+        },
+        "downside": {
+          "12_month_default_window": 9795072.961936465,
+          "lifetime": 9795072.961936465
+        },
+        "severe": {
+          "12_month_default_window": 10694789.47428711,
+          "lifetime": 10694789.47428711
+        }
+      },
+      "weighted_eur": {
+        "12_month_default_window": 9154923.278909322,
+        "lifetime": 9154923.278909322
+      },
+      "selected_horizon": "lifetime",
+      "selected_ecl_eur": 9154923.278909322
+    }
+  },
+  "illustrative_portfolio_ecl_eur": 12642106.095943714
+}
