@@ -53,7 +53,7 @@ def scores(target, prediction):
             'prAuc': average_precision_score(target, prediction)}
 
 
-def build(data, audit):
+def score_portfolio(data):
     # A one-year gap lets all training outcomes mature before the holdout starts.
     train = data[data.LoanDate.between('2015-01-01', '2018-12-31')]
     test = data[data.LoanDate.between('2020-01-01', '2020-06-30')].copy()
@@ -68,6 +68,11 @@ def build(data, audit):
     test['model'] = model.predict_proba(test[FEATURES])[:, 1]
     baseline = train.groupby('Rating').default12.mean()
     test['baseline'] = test.Rating.map(baseline)
+    return train, test
+
+
+def build(data, audit):
+    train, test = score_portfolio(data)
     # Timing profile estimated on training defaults only, then scaled by each prediction.
     midpoints = [round(month * 365.25 / 12) for month in range(1, 12)]
     defaults = train.loc[train.default12.eq(1), 'defaultDays']

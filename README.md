@@ -42,3 +42,18 @@ Under the default scenario, the band C representative loan has approximately €
 ## CV summary
 
 Built an end-to-end credit strategy backtest using 17,908 time-held-out consumer loans, with 12-month vintage default forecasts, discounted loan NPV, payment-capped approval scenarios and risk-band break-even pricing.
+
+## Portfolio validation and loss stress
+
+Run `python portfolio_stress.py /path/to/bondora.zip` to regenerate the [aggregate stress results](data/portfolio_stress.json). The script reuses the dated split and scored portfolio used in the dashboard, then measures calibration and illustrates scenario-weighted 12-month credit loss across 17,908 held-out loans and €43.39m in issued principal.
+
+| Scenario | Default odds multiplier | Assumed LGD | Weight | Illustrative 12-month loss |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 1.0× | 40% | 60% | €4.95m |
+| Downside | 1.5× | 50% | 30% | €8.03m |
+| Severe | 2.0× | 60% | 10% | €11.35m |
+| Scenario-weighted | | | | €6.51m |
+
+For each loan, the scenario scales model-implied default odds, converts them back to probability and multiplies by issued principal and scenario LGD. The portfolio weighted loss averages scenario totals. Origination principal proxies EAD. LGD, odds multipliers and weights are illustrative assumptions. The study has no macroeconomic forecast, actual balances at default, recovery timing, discounting, staging, lifetime loss or bank capital calculation. The calculation illustrates the PD × LGD × EAD framework and scenario weighting.
+
+The estimated base default rate was 28.53%, versus 21.59% observed. Both the rating baseline and challenger overpredicted defaults on the holdout, which limits confidence in the illustrative loss levels. Before using the scores for lending or provisioning, obtain actual exposure and recovery histories, validate calibration on a newer out-of-time cohort and independently review the scenarios. The test portfolio consists of European consumer loans from Bondora.

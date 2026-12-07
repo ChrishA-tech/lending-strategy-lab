@@ -1,0 +1,301 @@
+{
+  "snapshot_as_of": "2021-07-20",
+  "source_sha256": "e43140cfad03b2d498f11c9bcee32502d3e420a7193df755f4b55f0e9cfbeac9",
+  "train_loans": 58713,
+  "scenario_assumptions": {
+    "base": {
+      "odds_multiplier": 1.0,
+      "lgd": 0.4,
+      "weight": 0.6
+    },
+    "downside": {
+      "odds_multiplier": 1.5,
+      "lgd": 0.5,
+      "weight": 0.3
+    },
+    "severe": {
+      "odds_multiplier": 2.0,
+      "lgd": 0.6,
+      "weight": 0.1
+    }
+  },
+  "portfolio": {
+    "loans": 17908,
+    "observed_default_rate": 0.21593701139155685,
+    "mean_pd": 0.2853329553336338,
+    "calibration_gap": 0.06939594394207693,
+    "baseline_mean_pd": 0.28684327951045563,
+    "model_brier": 0.15815024605473993,
+    "baseline_brier": 0.1586233625534554,
+    "issued_principal_eur": 43393762.0,
+    "scenarios": {
+      "base": {
+        "expected_defaults": 5109.742564114714,
+        "illustrative_loss_eur": 4948432.591001784
+      },
+      "downside": {
+        "expected_defaults": 6612.280730997292,
+        "illustrative_loss_eur": 8028940.423448379
+      },
+      "severe": {
+        "expected_defaults": 7774.68181606872,
+        "illustrative_loss_eur": 11345354.927181194
+      }
+    },
+    "weighted_illustrative_loss_eur": 6512277.174353704
+  },
+  "by_origination_quarter": {
+    "2020Q1": {
+      "loans": 14247,
+      "observed_default_rate": 0.24061205867902014,
+      "mean_pd": 0.2956262989502491,
+      "calibration_gap": 0.055014240271228976,
+      "baseline_mean_pd": 0.29576523597204535,
+      "model_brier": 0.16818820663155154,
+      "baseline_brier": 0.16827377405384333,
+      "issued_principal_eur": 37136133.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 4211.787881144199,
+          "illustrative_loss_eur": 4322732.755607345
+        },
+        "downside": {
+          "expected_defaults": 5417.857430733904,
+          "illustrative_loss_eur": 6991037.2826624205
+        },
+        "severe": {
+          "expected_defaults": 6343.022467907211,
+          "illustrative_loss_eur": 9855183.353108218
+        }
+      },
+      "weighted_illustrative_loss_eur": 5676469.173473954
+    },
+    "2020Q2": {
+      "loans": 3661,
+      "observed_default_rate": 0.1199125921879268,
+      "mean_pd": 0.24527579431043853,
+      "calibration_gap": 0.12536320212251173,
+      "baseline_mean_pd": 0.2521229534497429,
+      "model_brier": 0.11908692337300407,
+      "baseline_brier": 0.12106821023277063,
+      "issued_principal_eur": 6257629.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 897.9546829705155,
+          "illustrative_loss_eur": 625699.8353944382
+        },
+        "downside": {
+          "expected_defaults": 1194.4233002633882,
+          "illustrative_loss_eur": 1037903.1407859558
+        },
+        "severe": {
+          "expected_defaults": 1431.6593481615087,
+          "illustrative_loss_eur": 1490171.5740729806
+        }
+      },
+      "weighted_illustrative_loss_eur": 835808.0008797478
+    }
+  },
+  "by_rating": {
+    "AA": {
+      "loans": 491,
+      "observed_default_rate": 0.054989816700611,
+      "mean_pd": 0.11403347817708444,
+      "calibration_gap": 0.05904366147647344,
+      "baseline_mean_pd": 0.10544554455445548,
+      "model_brier": 0.055615161008567296,
+      "baseline_brier": 0.05451171723310543,
+      "issued_principal_eur": 1684125.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 55.99043778494846,
+          "illustrative_loss_eur": 82384.00196925596
+        },
+        "downside": {
+          "expected_defaults": 79.41905334788899,
+          "illustrative_loss_eur": 145506.3669136018
+        },
+        "severe": {
+          "expected_defaults": 100.4359849197993,
+          "illustrative_loss_eur": 220051.30258706634
+        }
+      },
+      "weighted_illustrative_loss_eur": 115087.44151434075
+    },
+    "A": {
+      "loans": 256,
+      "observed_default_rate": 0.10546875,
+      "mean_pd": 0.13321696568524324,
+      "calibration_gap": 0.027748215685243244,
+      "baseline_mean_pd": 0.12811059907834105,
+      "model_brier": 0.09519888044558596,
+      "baseline_brier": 0.09485774610312389,
+      "issued_principal_eur": 693122.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 34.10354321542227,
+          "illustrative_loss_eur": 39116.70894151372
+        },
+        "downside": {
+          "expected_defaults": 47.9448467280315,
+          "illustrative_loss_eur": 68486.10120943641
+        },
+        "severe": {
+          "expected_defaults": 60.153743777810774,
+          "illustrative_loss_eur": 102775.38324347943
+        }
+      },
+      "weighted_illustrative_loss_eur": 54293.3940520871
+    },
+    "B": {
+      "loans": 1402,
+      "observed_default_rate": 0.06918687589158345,
+      "mean_pd": 0.1463207096945706,
+      "calibration_gap": 0.07713383380298713,
+      "baseline_mean_pd": 0.1437900736167181,
+      "model_brier": 0.07010281654890356,
+      "baseline_brier": 0.0699656892067616,
+      "issued_principal_eur": 3597437.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 205.14163499178798,
+          "illustrative_loss_eur": 224355.65187375338
+        },
+        "downside": {
+          "expected_defaults": 286.6273168343431,
+          "illustrative_loss_eur": 390057.0635525363
+        },
+        "severe": {
+          "expected_defaults": 357.6793051033859,
+          "illustrative_loss_eur": 581796.2559394093
+        }
+      },
+      "weighted_illustrative_loss_eur": 309810.1357839538
+    },
+    "C": {
+      "loans": 3175,
+      "observed_default_rate": 0.1152755905511811,
+      "mean_pd": 0.19578253230411433,
+      "calibration_gap": 0.08050694175293323,
+      "baseline_mean_pd": 0.19606569546255914,
+      "model_brier": 0.10820296231933162,
+      "baseline_brier": 0.10851416982584901,
+      "issued_principal_eur": 7713131.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 621.609540065563,
+          "illustrative_loss_eur": 631743.9930929849
+        },
+        "downside": {
+          "expected_defaults": 849.0271715449073,
+          "illustrative_loss_eur": 1074144.1143451494
+        },
+        "severe": {
+          "expected_defaults": 1039.1556923498192,
+          "illustrative_loss_eur": 1572222.900101868
+        }
+      },
+      "weighted_illustrative_loss_eur": 858511.9201695225
+    },
+    "D": {
+      "loans": 4196,
+      "observed_default_rate": 0.1801715919923737,
+      "mean_pd": 0.25548859773778826,
+      "calibration_gap": 0.07531700574541456,
+      "baseline_mean_pd": 0.2592226288200969,
+      "model_brier": 0.1526625885919551,
+      "baseline_brier": 0.1539588558548454,
+      "issued_principal_eur": 9256647.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 1072.0301561077595,
+          "illustrative_loss_eur": 994640.12130536
+        },
+        "downside": {
+          "expected_defaults": 1425.4063398801507,
+          "illustrative_loss_eur": 1643337.936978947
+        },
+        "severe": {
+          "expected_defaults": 1706.8116654659493,
+          "illustrative_loss_eur": 2350300.0517230085
+        }
+      },
+      "weighted_illustrative_loss_eur": 1324815.4590492009
+    },
+    "E": {
+      "loans": 6264,
+      "observed_default_rate": 0.2305236270753512,
+      "mean_pd": 0.3289541480052724,
+      "calibration_gap": 0.09843052092992119,
+      "baseline_mean_pd": 0.32947108679326265,
+      "model_brier": 0.18662822964975745,
+      "baseline_brier": 0.18717308422000328,
+      "issued_principal_eur": 16584438.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 2060.5687831050263,
+          "illustrative_loss_eur": 2245744.4150059423
+        },
+        "downside": {
+          "expected_defaults": 2653.6260703768967,
+          "illustrative_loss_eur": 3600503.2883235784
+        },
+        "severe": {
+          "expected_defaults": 3099.8592764274827,
+          "illustrative_loss_eur": 5031798.944250447
+        }
+      },
+      "weighted_illustrative_loss_eur": 2930777.5299256835
+    },
+    "F": {
+      "loans": 1281,
+      "observed_default_rate": 0.5136612021857924,
+      "mean_pd": 0.4544682519711172,
+      "calibration_gap": -0.05919295021467519,
+      "baseline_mean_pd": 0.4607350096711798,
+      "model_brier": 0.2528511370246412,
+      "baseline_brier": 0.2526145534089327,
+      "issued_principal_eur": 3414784.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 582.1738307750011,
+          "illustrative_loss_eur": 628282.5403649997
+        },
+        "downside": {
+          "expected_defaults": 711.4930839772458,
+          "illustrative_loss_eur": 957686.8436509487
+        },
+        "severe": {
+          "expected_defaults": 800.4111481503832,
+          "illustrative_loss_eur": 1290878.5645070476
+        }
+      },
+      "weighted_illustrative_loss_eur": 793363.4337649891
+    },
+    "HR": {
+      "loans": 843,
+      "observed_default_rate": 0.5836298932384342,
+      "mean_pd": 0.5671703891686894,
+      "calibration_gap": -0.016459504069744724,
+      "baseline_mean_pd": 0.5769994327850255,
+      "model_brier": 0.24333847680554654,
+      "baseline_brier": 0.24305000396275234,
+      "issued_principal_eur": 450078.0,
+      "scenarios": {
+        "base": {
+          "expected_defaults": 478.12463806920516,
+          "illustrative_loss_eur": 102165.15844797583
+        },
+        "downside": {
+          "expected_defaults": 558.7368483078285,
+          "illustrative_loss_eur": 149218.70847418255
+        },
+        "severe": {
+          "expected_defaults": 610.1749998740894,
+          "illustrative_loss_eur": 195531.5248288683
+        }
+      },
+      "weighted_illustrative_loss_eur": 125617.86009392708
+    }
+  }
+}
