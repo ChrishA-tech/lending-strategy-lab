@@ -57,3 +57,20 @@ Run `python portfolio_stress.py /path/to/bondora.zip` to regenerate the [aggrega
 For each loan, the scenario scales model-implied default odds, converts them back to probability and multiplies by issued principal and scenario LGD. The portfolio weighted loss averages scenario totals. Origination principal proxies EAD. LGD, odds multipliers and weights are illustrative assumptions. The study has no macroeconomic forecast, actual balances at default, recovery timing, discounting, staging, lifetime loss or bank capital calculation. The calculation illustrates the PD × LGD × EAD framework and scenario weighting.
 
 The estimated base default rate was 28.53%, versus 21.59% observed. Both the rating baseline and challenger overpredicted defaults on the holdout, which limits confidence in the illustrative loss levels. Before using the scores for lending or provisioning, obtain actual exposure and recovery histories, validate calibration on a newer out-of-time cohort and independently review the scenarios. The test portfolio consists of European consumer loans from Bondora.
+
+## Observed exposure and recovery audit
+
+Run `python observed_loss.py /path/to/bondora.zip` to reproduce the [observed aggregates](data/observed_loss.json). The audit joins lender-reported EAD1, principal recoveries and reported principal balance to the same matured loan cohorts. It compares exposure conditional on observed 12-month default. Check the source field definition before using EAD1 as an accounting balance.
+
+| First-year defaults | 2015–18 originations | Jan–Jun 2020 originations |
+| --- | ---: | ---: |
+| Usable defaulted loans | 17,284 | 3,866 |
+| Reported EAD1 | €42.91m | €9.09m |
+| Principal recovered by 20 July 2021 | €9.34m | €0.48m |
+| Median months since default at snapshot | 39.8 | 9.4 |
+
+A simple exposure challenger multiplies issued principal by the historical EAD1-to-issued-principal ratio of 0.9675. Against reported EAD1 on the 2020 defaulted cohort, it reduced mean absolute error from €104.47 to €75.61. This conditional validation uses origination principal as the prediction input and measures performance only for loans that defaulted and had usable EAD1.
+
+Holdout recoveries were 5.27% of reported EAD1 at the snapshot. The corresponding principal residual was €8.61m. A total of 3,659 loans still showed positive principal balances, and the earlier cohort had much longer for recoveries to accumulate. Snapshot residuals measure exposure less recoveries through the reporting date. The two vintage ratios cannot establish whether ultimate severity changed.
+
+IFRS 9 use would require dated post-default cash flows and costs for discounted loss measurement, point-in-time exposure and repeated credit-risk observations for significant-increase-in-credit-risk assessment and staging, and forecasts for 12-month and lifetime default risk under documented scenarios. The dataset's recovery-stage field concerns collections. The audit reports observed components separately from the illustrative scenarios above.

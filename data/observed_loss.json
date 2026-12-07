@@ -1,0 +1,70 @@
+{
+  "as_of": "2021-07-20",
+  "source_sha256": "e43140cfad03b2d498f11c9bcee32502d3e420a7193df755f4b55f0e9cfbeac9",
+  "history": {
+    "recorded_defaults": 17288,
+    "usable_defaults": 17284,
+    "unusable_defaults": 4,
+    "ead1_eur": 42906429.9,
+    "principal_recovered_eur": 9340493.64,
+    "net_principal_as_of_eur": 33565936.26,
+    "principal_recovery_to_ead": 0.21769449618086265,
+    "snapshot_residual_ratio": 0.7823055038191373,
+    "median_months_since_default": 39.81930184804928,
+    "positive_reported_principal_balance": 13833,
+    "zero_reported_principal_balance": 3451,
+    "recoveries_exceeding_ead1": 0,
+    "mean_absolute_error_ead1_vs_issued_eur": 83.2784714186531
+  },
+  "out_of_time": {
+    "recorded_defaults": 3867,
+    "usable_defaults": 3866,
+    "unusable_defaults": 1,
+    "ead1_eur": 9086568.07,
+    "principal_recovered_eur": 478531.98000000004,
+    "net_principal_as_of_eur": 8608036.09,
+    "principal_recovery_to_ead": 0.05266366534796674,
+    "snapshot_residual_ratio": 0.9473363346520333,
+    "median_months_since_default": 9.429158110882957,
+    "positive_reported_principal_balance": 3659,
+    "zero_reported_principal_balance": 207,
+    "recoveries_exceeding_ead1": 0,
+    "mean_absolute_error_ead1_vs_issued_eur": 104.46816606311434,
+    "mean_absolute_error_calibrated_ead_eur": 75.60817284721755,
+    "calibrated_ead_total_eur": 9182399.385218555,
+    "issued_principal_on_usable_defaults_eur": 9490442.0
+  },
+  "train_ead_to_issued_principal_ratio": 0.9675418052413739,
+  "holdout_by_origination_quarter": {
+    "2020Q1": {
+      "recorded_defaults": 3428,
+      "usable_defaults": 3427,
+      "unusable_defaults": 1,
+      "ead1_eur": 8324106.72,
+      "principal_recovered_eur": 420722.45,
+      "net_principal_as_of_eur": 7903384.27,
+      "principal_recovery_to_ead": 0.050542654503593396,
+      "snapshot_residual_ratio": 0.9494573454964066,
+      "median_months_since_default": 9.790554414784394,
+      "positive_reported_principal_balance": 3249,
+      "zero_reported_principal_balance": 178,
+      "recoveries_exceeding_ead1": 0,
+      "mean_absolute_error_ead1_vs_issued_eur": 110.51189962065948
+    },
+    "2020Q2": {
+      "recorded_defaults": 439,
+      "usable_defaults": 439,
+      "unusable_defaults": 0,
+      "ead1_eur": 762461.3500000001,
+      "principal_recovered_eur": 57809.530000000006,
+      "net_principal_as_of_eur": 704651.8200000001,
+      "principal_recovery_to_ead": 0.07581962023386497,
+      "snapshot_residual_ratio": 0.924180379766135,
+      "median_months_since_default": 6.93223819301848,
+      "positive_reported_principal_balance": 410,
+      "zero_reported_principal_balance": 29,
+      "recoveries_exceeding_ead1": 0,
+      "mean_absolute_error_ead1_vs_issued_eur": 57.28849658314351
+    }
+  }
+}
