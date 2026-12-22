@@ -19,7 +19,7 @@ The project includes a derived aggregate snapshot, not individual loan records. 
 
 - Load eight fields, validate date formats, enforce unique loan identifiers, and exclude invalid records or loans with less than 12 months of observable follow-up. The source contains 179,235 records. Of these, 5,614 fail quality rules and 30,452 further records lack a complete observation window.
 - Use the source's recorded DefaultDate within one year of origination as the binary outcome. A missing default date is treated as no recorded default within the horizon. Early repayment is not separately modelled in this dataset preparation. The target is recorded defaults in the originated portfolio.
-- Train on 58,713 loans originated in 2015–2018. Leave 2019 out so all training labels mature before 2020. Score 17,908 loans originated in January–June 2020. No holdout observations are used to fit the model or train the timing distribution.
+- Train on 58,713 loans originated in 2015-2018. Leave 2019 out so all training labels mature before 2020. Score 17,908 loans originated in January-June 2020. No holdout observations are used to fit the model or train the timing distribution.
 - Compare historical 12-month rates by Bondora rating with a logistic model using rating, issued amount and term. The rating is an external lender assessment. Results are conditional on access to a comparable origination-time rating.
 - Form monthly vintage curves by scaling predicted 12-month probability by the historical cumulative default timing profile, using approximate monthly day buckets (exact one-year horizon at month 12).
 
@@ -35,7 +35,7 @@ The model overpredicts the absolute default rate in both holdout vintages. For Q
 
 Each risk band uses the holdout median issued amount, term and interest rate, and the mean out-of-time predicted 12-month probability. The dashboard uses a fixed-amortisation schedule and converts stressed probability into a constant monthly hazard over the term. Surviving loans make scheduled payments. Defaults stop payments and produce expected recovery after a six-month delay. The model discounts expected cash flows at the annual funding rate and subtracts the principal and a €40 upfront operating cost. It has no explicit prepayment, capital, servicing, tax or take-up model. The post-12-month hazard, funding cost, loss severity and operating cost are modelling assumptions.
 
-The rating cutoff accepts AA–C at their observed median rates. The alternative takes the largest of 100%, 75%, and 50% of the representative amount that satisfies the monthly payment cap and non-negative NPV at the lower of the observed median rate and illustrative market rate. A numerical solver finds the full-amount break-even rate by band. The comparison across the portfolio weights these representative offers by their observed band counts. Changing the amount or rate holds band PD fixed apart from the stress factor. The cap is illustrative and does not establish individual affordability.
+The rating cutoff accepts AA-C at their observed median rates. The alternative takes the largest of 100%, 75%, and 50% of the representative amount that satisfies the monthly payment cap and non-negative NPV at the lower of the observed median rate and illustrative market rate. A numerical solver finds the full-amount break-even rate by band. The comparison across the portfolio weights these representative offers by their observed band counts. Changing the amount or rate holds band PD fixed apart from the stress factor. The cap is illustrative and does not establish individual affordability.
 
 Under the default scenario, the band C representative loan has approximately €76 expected NPV and a 22.0% break-even rate. At 1.5× default risk, none of the candidate amounts in that band meets both rules at the same pricing assumptions. The approval-share, pricing, loss and NPV outputs are modelled scenarios on historically originated loans. Outcomes for rejected applicants, borrower price response and the causal effect of offering a different loan amount are unobserved.
 
@@ -62,7 +62,7 @@ The estimated base default rate was 28.53%, versus 21.59% observed. Both the rat
 
 Run `python observed_loss.py /path/to/bondora.zip` to reproduce the [observed aggregates](data/observed_loss.json). The audit joins lender-reported EAD1, principal recoveries and reported principal balance to the same matured loan cohorts. It compares exposure conditional on observed 12-month default. Check the source field definition before using EAD1 as an accounting balance.
 
-| First-year defaults | 2015–18 originations | Jan–Jun 2020 originations |
+| First-year defaults | 2015-18 originations | Jan-Jun 2020 originations |
 | --- | ---: | ---: |
 | Usable defaulted loans | 17,284 | 3,866 |
 | Reported EAD1 | €42.91m | €9.09m |
@@ -81,7 +81,7 @@ The [staged ECL exercise](STAGED_ECL.md) applies snapshot staging proxies to 14,
 
 ## Larger TensorFlow default challenger
 
-The TensorFlow extension trains on 33,633 loans from 2015–2017, selects the stopping epoch on 25,080 loans originated in 2018 and compares frozen models on 17,908 loans originated in January–June 2020. The year-2019 gap allows the tuning labels to mature. Logistic regression and TensorFlow use the same training observations and input features. Install `tensorflow-cpu==2.20.0` alongside the standard requirements and run `python tensorflow_challenger.py /path/to/bondora.zip`.
+The TensorFlow extension trains on 33,633 loans from 2015-2017, selects the stopping epoch on 25,080 loans originated in 2018 and compares frozen models on 17,908 loans originated in January-June 2020. The year-2019 gap allows the tuning labels to mature. Logistic regression and TensorFlow use the same training observations and input features. Install `tensorflow-cpu==2.20.0` alongside the standard requirements and run `python tensorflow_challenger.py /path/to/bondora.zip`.
 
 | Model | Holdout ROC AUC | Brier score | Mean predicted default |
 |---|---:|---:|---:|
