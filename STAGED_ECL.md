@@ -2,7 +2,7 @@
 
 ## Population and staging
 
-Use the 20 July 2021 Bondora reporting snapshot and start with 17,908 loans originated in January–June 2020. Select 14,446 current or late accounts with positive reported principal; exclude 59 non-defaulted accounts past calculated contractual maturity. The remaining 14,387 accounts enter the exercise.
+Use the 20 July 2021 Bondora reporting snapshot and start with 17,908 loans originated in January-June 2020. Select 14,446 current or late accounts with positive reported principal; exclude 59 non-defaulted accounts past calculated contractual maturity. The remaining 14,387 accounts enter the exercise.
 
 | Stage proxy | Snapshot rule | Loans | Reported principal | Weighted 12-month ECL | Weighted lifetime ECL | Selected horizon |
 |---|---|---:|---:|---:|---:|---|
